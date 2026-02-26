@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAILYMOTION ANALITY | Supreme Elite v2.2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --cyan: #00f2ff;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #1a1a2e, #050505);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1400px; margin: auto; padding: 40px 20px; }
+
+        /* --- Header Brillante --- */
+        header { text-align: center; margin-bottom: 50px; }
+        header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(to bottom, #fff 20%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            line-height: 1;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px var(--gold-glow));
+        }
+        header p { 
+            color: var(--cyan); 
+            font-size: 12px; 
+            letter-spacing: 8px; 
+            font-weight: 400; 
+            opacity: 0.8; 
+            text-transform: uppercase;
+        }
+
+        /* --- Control Center --- */
+        .control-panel {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        input {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        input:focus { border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            background: var(--gold);
+            color: black;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 20px var(--gold-glow); }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+
+        /* --- Stats Cards --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--glass);
+            padding: 30px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; 
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.5;
+        }
+        .stat-card:hover { transform: scale(1.02); background: rgba(255,255,255,0.05); border-color: var(--cyan); }
+        .stat-card h3 { font-size: 11px; color: var(--cyan); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 2px; }
+        .stat-card strong { font-size: 28px; display: block; color: #fff; font-weight: 800; }
+
+        /* --- Top Podium --- */
+        .top-podium {
+            background: linear-gradient(180deg, rgba(255,215,0,0.08) 0%, transparent 100%);
+            padding: 35px;
+            border-radius: 28px;
+            border: 1px solid var(--gold-glow);
+            margin-bottom: 50px;
+        }
+        .top-podium h2 { font-size: 18px; margin-bottom: 25px; color: var(--gold); letter-spacing: 2px; }
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .top-item:hover { background: rgba(255,215,0,0.03); }
+        .top-rank { font-size: 28px; font-weight: 800; color: var(--gold); min-width: 50px; }
+        .top-thumb { width: 70px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+        .top-info { flex: 1; }
+        .top-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 600px; }
+
+        /* --- Video Grid --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .video-card {
+            background: var(--glass);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .video-card:hover { transform: translateY(-12px); border-color: var(--gold); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .video-card img { width: 100%; height: 180px; object-fit: cover; }
+        .video-body { padding: 25px; }
+        .v-title { font-size: 16px; font-weight: 600; margin-bottom: 15px; height: 48px; overflow: hidden; color: #fff; line-height: 1.4; }
+        .v-stats { display: flex; justify-content: space-between; font-size: 12px; color: var(--cyan); font-weight: 600; margin-bottom: 12px; }
+        .v-revenue { 
+            font-size: 11px; color: var(--gold); font-weight: 800; text-transform: uppercase; 
+            border-top: 1px solid var(--border); padding-top: 12px; letter-spacing: 1px;
+        }
+
+        #loading-bar {
+            text-align: center; margin: 60px; font-size: 16px; font-weight: 800; color: var(--gold); letter-spacing: 5px; display: none;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.4; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1); } 100% { opacity: 0.4; transform: scale(0.95); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>DAILYMOTION ANALITY</h1>
+        <p>Supreme Intelligence Elite v2.2</p>
+    </header>
+
+    <div class="control-panel">
+        <input type="text" id="usernameInput" placeholder="ID de Usuario Dailymotion">
+        <button onclick="iniciar()">📈 Analizar</button>
+        <div style="width: 1px; height: 30px; background: var(--border);"></div>
+        <input type="number" id="cpmInput" value="2.5" style="width: 85px;" title="CPM Estimado">
+        <button class="btn-outline" onclick="actualizarCPM()">Ajustar CPM</button>
+        <button class="btn-outline" onclick="ordenarPorVistas()">🔥 Viral</button>
+        <button class="btn-outline" onclick="cargarTodo()">⚡ Full</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><h3>Región</h3><strong id="pais">--</strong></div>
+        <div class="stat-card"><h3>Base de Datos</h3><strong id="totalVideos">0</strong></div>
+        <div class="stat-card"><h3>Audiencia Global</h3><strong id="totalVistas">0</strong></div>
+        <div class="stat-card"><h3>Capital Est.</h3><strong id="ingresoTotal" style="color:var(--gold)">$0</strong></div>
+        <div class="stat-card"><h3>Nivel Pro</h3><strong id="rankingPais" style="color:var(--cyan)">--</strong></div>
+    </div>
+
+    <div class="top-podium" id="podiumSection" style="display:none;">
+        <h2>🏆 REPORTE DE ALTO IMPACTO (TOP 5)</h2>
+        <div id="top5List"></div>
+    </div>
+
+    <div class="video-grid" id="videoGrid"></div>
+    
+    <div id="loading-bar">SINCRONIZANDO DATOS...</div>
+</div>
+
+<script>
+    let currentUser = "";
+    let page = 1;
+    let isLoading = false;
+    let allVideos = [];
+    let totalVistas = 0;
+    let cpm = 2.5;
+    let noMoreVideos = false;
+
+    async function iniciar() {
+        const username = document.getElementById("usernameInput").value.trim();
+        if(!username) return;
+        
+        currentUser = username;
+        page = 1;
+        allVideos = [];
+        totalVistas = 0;
+        noMoreVideos = false;
+        
+        document.getElementById("videoGrid").innerHTML = "";
+        document.getElementById("top5List").innerHTML = "";
+        document.getElementById("podiumSection").style.display = "block";
+        
+        await cargarInfoCanal();
+        await cargarVideos();
+    }
+
+    async function cargarInfoCanal() {
+        try {
+            const res = await fetch(`https://api.dailymotion.com/user/${currentUser}?fields=country`);
+            const data = await res.json();
+            document.getElementById("pais").innerText = data.country ? data.country.toUpperCase() : "GLOBAL";
+        } catch {
+            document.getElementById("pais").innerText = "DATOS";
+        }
+    }
+
+    async function cargarVideos() {
+        if(isLoading || noMoreVideos) return;
+        isLoading = true;
+        document.getElementById("loading-bar").style.display = "block";
+
+        try {
+            const url = `https://api.dailymotion.com/user/${currentUser}/videos?limit=100&page=${page}&fields=title,views_total,thumbnail_url,created_time`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if(!data.list || data.list.length === 0) {
+                noMoreVideos = true;
+                document.getElementById("loading-bar").innerText = "SINCRO COMPLETA ✓";
+                return;
+            }
+
+            allVideos = allVideos.concat(data.list);
+            renderVideos(data.list);
+            actualizarCalculos();
+            page++;
+        } catch (e) {
+            console.error(e);
+        }
+        
+        isLoading = false;
+        document.getElementById("loading-bar").style.display = "none";
+    }
+
+    function renderVideos(videos) {
+        const grid = document.getElementById("videoGrid");
+        videos.forEach(v => {
+            const vistas = v.views_total ? v.views_total.toLocaleString() : "0";
+            const fecha = v.created_time 
+                ? new Date(v.created_time * 1000).toLocaleDateString("es-MX", {day:'2-digit', month:'2-digit', year:'numeric'})
+                : "--/--/--";
+
+            grid.innerHTML += `
+                <div class="video-card">
+                    <img src="${v.thumbnail_url}">
+                    <div class="video-body">
+                        <div class="v-title">${v.title}</div>
+                        <div class="v-stats">
+                            <span>👁️ ${vistas}</span>
+                            <span>📅 ${fecha}</span>
+                        </div>
+                        <div class="v-revenue">
+                            EST. REVENUE: $${((v.views_total/1000)*cpm).toFixed(2)}
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function actualizarCalculos() {
+        totalVistas = allVideos.reduce((sum, v) => sum + (v.views_total || 0), 0);
+        document.getElementById("totalVideos").innerText = allVideos.length.toLocaleString();
+        document.getElementById("totalVistas").innerText = totalVistas.toLocaleString();
+        
+        const ingreso = (totalVistas / 1000) * cpm;
+        document.getElementById("ingresoTotal").innerText = "$" + ingreso.toLocaleString(undefined, {maximumFractionDigits:0});
+
+        let rank = "EMERGENTE";
+        if(totalVistas > 1000000) rank = "ELITE SILVER";
+        if(totalVistas > 10000000) rank = "ELITE GOLD";
+        if(totalVistas > 50000000) rank = "LEGENDARY";
+        document.getElementById("rankingPais").innerText = rank;
+
+        renderTop5();
+    }
+
+    function renderTop5() {
+        const top5 = [...allVideos].sort((a,b) => b.views_total - a.views_total).slice(0, 5);
+        const container = document.getElementById("top5List");
+        container.innerHTML = "";
+        
+        top5.forEach((v, i) => {
+            const fechaTop = new Date(v.created_time * 1000).toLocaleDateString();
+            container.innerHTML += `
+                <div class="top-item">
+                    <div class="top-rank">#${i+1}</div>
+                    <img src="${v.thumbnail_url}" class="top-thumb">
+                    <div class="top-info">
+                        <div class="top-title">${v.title}</div>
+                        <div style="font-size:11px; color:var(--cyan); font-weight:600;">
+                            ${v.views_total.toLocaleString()} VISUALIZACIONES | ${fechaTop}
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function ordenarPorVistas() {
+        const sorted = [...allVideos].sort((a,b) => b.views_total - a.views_total);
+        document.getElementById("videoGrid").innerHTML = "";
+        renderVideos(sorted);
+    }
+
+    function actualizarCPM() {
+        cpm = parseFloat(document.getElementById("cpmInput").value) || 2.5;
+        actualizarCalculos();
+        const currentScroll = window.scrollY;
+        document.getElementById("videoGrid").innerHTML = "";
+        renderVideos(allVideos);
+        window.scrollTo(0, currentScroll);
+    }
+
+    async function cargarTodo() {
+        while(!noMoreVideos) { await cargarVideos(); }
+    }
+
+    window.addEventListener("scroll", () => {
+        if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 600) {
+            cargarVideos();
+        }
+    });
+</script>
+
+</body>
+</html>
+
